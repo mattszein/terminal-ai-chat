@@ -1,0 +1,27 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      // 2. Add "./" to your path mapping
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "types": [
+      "node",
+      "astro/client"
+    ],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": false
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "**/*"
+  ],
+  "exclude": [
+    "dist",
+    ".wrangler"
+  ]
+}

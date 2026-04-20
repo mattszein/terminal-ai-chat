@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "terminal-ai-chat",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-04-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Workers AI — free-tier LLM binding.
+  "ai": {
+    "binding": "AI"
+  },
+  // KV for rate limiting. Provision with:
+  //   npx wrangler kv namespace create RATE_LIMIT
+  // then paste the returned id below.
+  "kv_namespaces": [
+    {
+      "binding": "RATE_LIMIT",
+      "id": "REPLACE_WITH_KV_ID"
+    }
+  ],
+  "vars": {
+    "CHAT_PROVIDER": "workers-ai",
+    // Chat model. Browse: developers.cloudflare.com/workers-ai/models
+    //   @cf/meta/llama-3.1-8b-instruct   classic, reliable, ~8B
+    //   @cf/zai-org/glm-4.7-flash        fast, multilingual, 131k ctx
+    //   @cf/moonshotai/kimi-k2.5         256k ctx, tools, vision, reasoning
+    //   @ cf/openai/gpt-oss-120b          high reasoning, open weights
+    "CHAT_MODEL": "@cf/meta/llama-3.1-8b-instruct",
+    "MAX_PROMPT_CHARS": "500",
+    "RATE_LIMIT_PER_MIN": "20"
+  }
+  // Secrets (do NOT commit) — set via `wrangler secret put <n>`:
+  //   NOTEBOOKLM_URL    external container SSE endpoint
+  //   NOTEBOOKLM_TOKEN  bearer for the container
+}

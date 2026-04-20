@@ -1,0 +1,25 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+}
+
+const { title = "matt ai — terminal" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1d1f21" />
+    <meta name="description" content="Chat with Matias Szeinfeld in a terminal using AI notes." />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-term-bg text-term-fg font-mono antialiased overflow-hidden">
+    <slot />
+  </body>
+</html>

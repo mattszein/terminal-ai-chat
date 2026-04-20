@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-term-bg: #1d1f21;
+  --color-term-fg: #c5c8c6;
+  --color-term-dim: #969896;
+  --color-term-black: #282a2e;
+  --color-term-red: #cc6666;
+  --color-term-green: #b5bd68;
+  --color-term-yellow: #f0c674;
+  --color-term-blue: #81a2be;
+  --color-term-magenta: #b294bb;
+  --color-term-cyan: #8abeb7;
+  --color-term-white: #c5c8c6;
+  --color-term-accent: #b5bd68;
+  --color-term-caret: #c5c8c6;
+
+  --font-mono:
+    "JetBrains Mono", "Fira Code", "IosevkaTerm", "Hack", Menlo, Consolas,
+    monospace;
+
+  --animate-caret-blink: caret-blink 1.06s steps(1) infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-blink: blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-term-bg);
+  color: var(--color-term-fg);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-term-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-term-black);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-term-dim);
+}

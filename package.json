@@ -1,0 +1,44 @@
+{
+  "name": "terminal-ai-chat",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "wrangler types ./src/worker-configuration.d.ts && astro dev",
+    "build": "wrangler types ./src/worker-configuration.d.ts && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "pnpm build && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "typecheck:full": "pnpm build && astro check && tsc --noEmit",
+    "cf-typegen": "wrangler types ./src/worker-configuration.d.ts"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@astrojs/cloudflare": "^13.1.10",
+    "@astrojs/react": "^5.0.3",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tanstack/react-query": "^5.99.0",
+    "@trpc/client": "^11.16.0",
+    "@trpc/server": "^11.16.0",
+    "@trpc/tanstack-react-query": "^11.16.0",
+    "ai": "^6.0.168",
+    "astro": "^6.1.7",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-hotkeys-hook": "^5.2.4",
+    "superjson": "^2.2.6",
+    "tailwindcss": "^4.2.2",
+    "workers-ai-provider": "^3.1.11",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.83.0"
+  }
+}

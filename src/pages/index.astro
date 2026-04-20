@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import App from "@/components/App.tsx";
+
+export const prerender = true;
+---
+
+<Layout>
+  <App client:load />
+</Layout>
