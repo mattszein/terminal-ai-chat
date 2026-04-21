@@ -29,11 +29,11 @@ const FASTFETCH = `           .-------------------------:                    mat
              ..........................`;
 
 const MAN_PAGES: Record<string, string> = {
-  ls: "ls — list directory contents.\nusage: ls [path]\nexamples: ls, ls /projects",
-  cat: "cat — print file to stdout.\nusage: cat <file>\nexample: cat about.md",
-  man: "man — show manual for a command.\nusage: man <command>\navailable: ls, cat, man, whoami, clear, ask, fastfetch",
+  ls: "ls — list directory contents.\nusage: ls [path]\n",
+  cat: "cat — print file to stdout.\nusage: cat <file>\nexample: cat contact.txt",
+  man: "man — show manual for a command.\nusage: man <command>\navailable: ls, cat, man, whoami, pwd, ask, fastfetch, echo",
   whoami: "whoami — print current user. You are a guest.",
-  clear: "clear — wipe the terminal buffer. Ctrl+L also works.",
+  echo: "echo — print arguments to stdout.\nusage: echo <text>",
   ask: "ask — send a free-form question to the LLM.\nusage: ask <question> ",
   fastfetch: "fastfetch — show system information with ASCII art.\nusage: fastfetch",
 };
@@ -44,7 +44,6 @@ const COMMANDS = {
   ls: () => local("contact.txt"),
   cat: (arg: string) => { arg = arg.trim(); if (!arg) return local("usage: cat <file>"); if (arg === "contact.txt") return local("email: matinger@gmail.com"); return local(`No such file: ${arg}`); },
   echo: (arg: string) => local(arg),
-  exit: () => local(""),
   fastfetch: () => local(FASTFETCH, true),
   man: (arg: string) =>
     local(MAN_PAGES[arg] ?? MAN_PAGES["man"]),
