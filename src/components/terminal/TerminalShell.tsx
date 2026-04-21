@@ -1,33 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import TerminalInput from "@/components/terminal/TerminalInput";
 import Trivia from "@/components/terminal/Trivia";
+import { Line, type LineData } from "@/components/terminal/Line";
+import { BOOT_LINES } from "@/components/terminal/boot";
 import filter from "@/client/filter";
 import { useTRPCClient } from "@/client/trpc";
 import type { TriviaUI } from "@/server/trivia";
 
-export type LineKind =
-  | "system"
-  | "prompt"
-  | "output"
-  | "error"
-  | "ascii";
-
-interface Line {
-  id: number;
-  kind: LineKind;
-  text: string;
-  streaming?: boolean;
-}
-
-export const BOOT_LINES: Line[] = [
-  { id: 1, kind: "system", text: "matt.sh — v0.1.0" },
-  { id: 2, kind: "system", text: "type `man` or ask anything." },
-  { id: 3, kind: "output", text: "" },
-  { id: 4, kind: "output", text: "Hey, i'm matt. how can i help you?" },
-];
-
 interface Props {
-  lines?: Line[];
+  lines?: LineData[];
   input?: string;
   caret?: boolean;
 }
@@ -42,13 +23,32 @@ export function TerminalShell({
   const trpcClient = useTRPCClient();
   const [mode, setMode] = useState<TerminalMode>("idle");
   const [triviaOpen, setTriviaOpen] = useState(false);
-  const [currentLines, setCurrentLines] = useState<Line[]>(lines);
+  const [currentLines, setCurrentLines] = useState<LineData[]>(lines);
   const [displayedTrivia, setDisplayedTrivia] = useState<TriviaUI | null>(null);
   const [nextTrivia, setNextTrivia] = useState<TriviaUI | null>(null);
   const [seenIds, setSeenIds] = useState<string[]>([]);
   const unsubRef = useRef<(() => void) | null>(null);
   const graceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fetchingTriviaRef = useRef(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [currentLines, triviaOpen, displayedTrivia]);
+
+  useEffect(() => {
+    if (mode === "idle" && !triviaOpen) inputRef.current?.focus();
+  }, [mode, triviaOpen]);
+
+  function handleShellMouseUp() {
+    if (triviaOpen) return;
+    const selection = window.getSelection();
+    if (selection && selection.toString().length > 0) return;
+    inputRef.current?.focus();
+  }
 
   const loadNextTrivia = useCallback(
     async (seen: string[]) => {
@@ -77,13 +77,13 @@ export function TerminalShell({
     };
   }, []);
 
-  function appendLine(line: Omit<Line, "id">): number {
+  function appendLine(line: Omit<LineData, "id">): number {
     const id = Date.now() + Math.random();
     setCurrentLines((prev) => [...prev, { ...line, id }]);
     return id;
   }
 
-  function updateLine(id: number, patch: Partial<Line>) {
+  function updateLine(id: number, patch: Partial<LineData>) {
     setCurrentLines((prev) =>
       prev.map((l) => (l.id === id ? { ...l, ...patch } : l))
     );
@@ -149,7 +149,11 @@ export function TerminalShell({
   }
 
   return (
-    <div className="relative h-dvh w-full overflow-y-auto bg-term-bg text-term-fg font-mono p-4 md:p-6 selection:bg-term-accent selection:text-term-bg text-lg">
+    <div
+      ref={scrollRef}
+      onMouseUp={handleShellMouseUp}
+      className="relative h-dvh w-full overflow-y-auto bg-term-bg text-term-fg font-mono p-2 selection:bg-term-accent selection:text-term-bg text-lg"
+    >
       <div className="relative z-0 max-w-4xl">
         <div className="whitespace-pre-wrap wrap-break-words">
           {currentLines.map((line) => (
@@ -175,47 +179,10 @@ export function TerminalShell({
           <TerminalInput
             onSubmit={handleCommand}
             disabled={mode === "loading"}
+            inputRef={inputRef}
           />
         )}
       </div>
     </div>
   );
-}
-
-export function Line(line: Line) {
-  if (line.kind === "ascii") {
-    return (
-      <pre className="text-term-fg whitespace-pre text-xs md:text-sm leading-tight">
-        {line.text}
-      </pre>
-    );
-  }
-
-  return (
-    <div className={lineClass(line.kind)}>
-      {line.kind === "prompt" ? (
-        <p>
-          <span className="text-blue-400 select-none mr-2">{">"}</span>
-          <span>{line.text}</span>
-        </p>
-      ) : (
-        <p>{line.text}</p>
-      )}
-    </div>
-  );
-}
-
-export function lineClass(kind: Line["kind"]): string {
-  switch (kind) {
-    case "system":
-      return "text-term-dim";
-    case "prompt":
-      return "text-term-fg";
-    case "error":
-      return "text-term-red";
-    case "ascii":
-    case "output":
-    default:
-      return "text-term-fg";
-  }
 }

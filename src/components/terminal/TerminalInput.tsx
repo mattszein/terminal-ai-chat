@@ -3,12 +3,14 @@ import { useState, useRef } from 'react';
 interface Props {
   onSubmit?: (value: string) => void;
   disabled?: boolean;
+  inputRef?: React.RefObject<HTMLInputElement | null>;
 }
 
-export default function TerminalInput({ onSubmit, disabled }: Props) {
+export default function TerminalInput({ onSubmit, disabled, inputRef: externalRef }: Props) {
   const [text, setText] = useState('');
   const [caretPos, setCaretPos] = useState(0);
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const internalRef = useRef<HTMLInputElement | null>(null);
+  const inputRef = externalRef ?? internalRef;
 
   const handleContainerClick = () => {
     if (!disabled) inputRef.current?.focus();

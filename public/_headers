@@ -1,0 +1,3 @@
+/embed*
+  Content-Security-Policy: frame-ancestors 'self' https://mattszein.github.io
+  Referrer-Policy: no-referrer-when-downgrade
