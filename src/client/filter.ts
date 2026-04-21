@@ -32,6 +32,7 @@ const MAN_PAGES: Record<string, string> = {
   ls: "ls — list directory contents.\nusage: ls [path]\n",
   cat: "cat — print file to stdout.\nusage: cat <file>\nexample: cat contact.txt",
   man: "man — show manual for a command.\nusage: man <command>\navailable: ls, cat, man, whoami, pwd, ask, fastfetch, echo",
+  pwd: "pwd — print current directory.\nusage: pwd",
   whoami: "whoami — print current user. You are a guest.",
   echo: "echo — print arguments to stdout.\nusage: echo <text>",
   ask: "ask — send a free-form question to the LLM.\nusage: ask <question> ",
@@ -49,6 +50,7 @@ const COMMANDS = {
     local(MAN_PAGES[arg] ?? MAN_PAGES["man"]),
   ask: (arg: string) =>
     arg ? ask(arg) : local("usage: ask <question>"),
+  rm: (arg: string) => local(`rm: cannot remove '${arg}': Permission denied`),
 } satisfies Record<string, (arg: string) => FilterResult>;
 
 type CommandName = keyof typeof COMMANDS;
